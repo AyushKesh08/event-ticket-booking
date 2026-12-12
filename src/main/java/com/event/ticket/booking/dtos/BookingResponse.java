@@ -1,6 +1,8 @@
 package com.event.ticket.booking.dtos;
 
 import com.event.ticket.booking.enums.BookingStatus;
+
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +11,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@AllArgsConstructor
 public class BookingResponse {
 
     private Long bookingId;

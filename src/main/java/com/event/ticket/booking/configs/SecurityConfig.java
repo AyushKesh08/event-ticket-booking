@@ -75,6 +75,8 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+            		.requestMatchers("/api/bookings/**").authenticated()
+            		
                 .requestMatchers("/api/auth/**").permitAll()
 
                 .requestMatchers(HttpMethod.GET, "/api/events/**").permitAll()

@@ -9,10 +9,9 @@ import lombok.Setter;
 @Setter
 public class BookingRequest {
 
-    @NotNull(message = "Event ID is required")
     private Long eventId;
 
     @NotNull(message = "Ticket count is required")
-    @Min(value = 1, message = "At least one ticket must be booked")
+    @Min(value = 1, message = "At least 1 ticket must be booked")
     private Integer ticketCount;
 }
