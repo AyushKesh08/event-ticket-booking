@@ -310,6 +310,24 @@ Actual AI conversation histories used during the assignment are maintained separ
 - Event reviews and ratings.
 - Advanced analytics for administrators.
 
+
+## Application Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Event Details
+![Event Details](screenshots/event-details.png)
+
+### Login / Register
+![Login / Register](screenshots/login.png)
+
+### My Bookings
+![My Bookings](screenshots/my-bookings.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
 ## Author
 
 **Ayush Kesharwani**
