@@ -179,4 +179,144 @@ Open:
 http://localhost:5173
 ```
 
-Create the
+Create the frontend `.env` file before starting the frontend.
+
+## API Endpoints
+
+Base URL:
+
+```text
+http://localhost:8981
+```
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login a user |
+
+### Events
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/events` | Get events |
+| GET | `/api/events/{id}` | Get event details |
+| POST | `/api/events` | Create an event (Admin) |
+| PUT | `/api/events/{id}` | Update an event (Admin) |
+| DELETE | `/api/events/{id}` | Delete an event (Admin) |
+| GET | `/api/events/search` | Search and filter events |
+| POST | `/api/events/{id}/add-seats` | Add event seats (Admin) |
+
+### Bookings
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/events/{id}/book` | Book event tickets |
+| GET | `/api/bookings/me` | Get logged-in user's bookings |
+| POST | `/api/bookings/{bookingId}/cancel` | Cancel an eligible booking |
+
+Protected endpoints require a valid JWT access token.
+
+### Example Booking Request
+
+```json
+{
+  "tickets": 2
+}
+```
+
+### Example Event Request
+
+```json
+{
+  "eventCode": "ENC016",
+  "name": "Example Event",
+  "venue": "Example Venue",
+  "category": "CONCERT",
+  "dateTime": "2027-01-15T18:00:00",
+  "ticketPrice": 999.00,
+  "availableSeats": 100
+}
+```
+
+Use valid future dates and the supported event categories:
+
+- `CONCERT`
+- `CONFERENCE`
+- `SPORTS`
+- `THEATRE`
+- `OTHER`
+
+## Testing
+
+Backend tests can be executed using:
+
+```powershell
+.\mvnw.cmd test
+```
+
+Frontend production build can be verified using:
+
+```bash
+npm run build
+```
+
+The project includes automated backend tests covering application functionality.
+
+**Latest recorded test run:** 91 tests executed, 90 passed, 0 failures, 1 error. The error was reported by `EventBookingApplicationTests.contextLoads` because the test process could not resolve the `JWT_SECRET` environment variable. This result should be updated after a successful final test run.
+
+## Screenshots
+
+Add screenshots of the following application screens:
+
+1. Home / Event Discovery
+2. Event Details
+3. User Registration and Login
+4. My Bookings
+5. Admin Dashboard
+6. Event Creation / Management
+
+Suggested location:
+
+```text
+screenshots/
+```
+
+## My AI Usage
+
+AI tools were used as development assistance during the project.
+
+### Tools Used
+- ChatGPT
+
+### How AI Was Used
+- Understanding implementation approaches and resolving development issues.
+- Assistance with debugging and interpreting errors.
+- Reviewing API design and application functionality.
+- Assistance with frontend and backend development.
+- Guidance on testing, configuration, and documentation.
+
+### Reflection
+AI assistance helped accelerate development and understand unfamiliar implementation details. Generated suggestions were reviewed, adapted, and tested during development. The final implementation and project decisions were handled as part of the development process.
+
+Actual AI conversation histories used during the assignment are maintained separately in the `prompts/` directory, as required by the assignment instructions.
+
+## Future Improvements
+
+- Online payment gateway integration.
+- Email booking confirmations.
+- QR-code-based ticket validation.
+- Event reviews and ratings.
+- Advanced analytics for administrators.
+
+## Author
+
+**Ayush Kesharwani**
+
+GitHub: [AyushKesh08](https://github.com/AyushKesh08)
+
+Project: [Encore — Event Ticket Booking](https://github.com/AyushKesh08/event-ticket-booking)
+
+---
+
