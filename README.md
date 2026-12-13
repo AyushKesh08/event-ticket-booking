@@ -264,7 +264,7 @@ npm run build
 
 The project includes automated backend tests covering application functionality.
 
-**Latest recorded test run:** 91 tests executed, 90 passed, 0 failures, 1 error. The error was reported by `EventBookingApplicationTests.contextLoads` because the test process could not resolve the `JWT_SECRET` environment variable. This result should be updated after a successful final test run.
+**Latest recorded test run:** 91 tests executed, 91 passed, 0 failures, 0 errors, and 0 skipped. The test suite completed successfully with a 100% pass rate. The earlier `EventBookingApplicationTests.contextLoads` error, related to environment variable configuration (`JWT_SECRET`) and database connectivity, was addressed by configuring the required environment variables in the Maven Build Configuration. The successful test result was reported after this configuration.
 
 ## Screenshots
 
