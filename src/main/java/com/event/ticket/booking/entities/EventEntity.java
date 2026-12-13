@@ -1,4 +1,3 @@
-
 package com.event.ticket.booking.entities;
 
 import com.event.ticket.booking.enums.EventCategory;

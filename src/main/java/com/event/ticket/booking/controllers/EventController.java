@@ -1,4 +1,3 @@
-
 package com.event.ticket.booking.controllers;
 
 import com.event.ticket.booking.dtos.AddSeatsRequest;
@@ -87,7 +86,7 @@ public class EventController {
 				.ok(eventService.searchEvents(name, venue, category, startDate, endDate, minPrice, maxPrice));
 	}
 
-	@PostMapping("/{id}/seats")
+	@PostMapping("/{id}/add-seats")
 	public ResponseEntity<EventEntity> addSeats(@PathVariable Long id, @Valid @RequestBody AddSeatsRequest request) {
 
 		EventEntity event = eventService.addSeats(id, request.getSeats());

@@ -1,4 +1,3 @@
-
 package com.event.ticket.booking.services;
 
 import com.event.ticket.booking.dtos.BookingRequest;
@@ -69,6 +68,7 @@ public class BookingService {
 				savedBooking.getTotalPrice(), savedBooking.getBookingTime(), savedBooking.getStatus());
 	}
 
+	@Transactional(readOnly = true)
 	public List<BookingResponse> getMyBookings(Long userId) {
 
 		return bookingRepo.findByUserId(userId).stream()
@@ -97,6 +97,10 @@ public class BookingService {
 
 		if (!event.getDateTime().isAfter(LocalDateTime.now())) {
 			throw new RuntimeException("Cannot cancel booking after event has started");
+		}
+		
+		if (event.getAvailableSeats() > Integer.MAX_VALUE - booking.getTicketCount()) {
+		    throw new RuntimeException("Available seats exceed the maximum limit");
 		}
 
 		event.setAvailableSeats(event.getAvailableSeats() + booking.getTicketCount());

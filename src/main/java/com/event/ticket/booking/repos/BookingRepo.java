@@ -1,4 +1,3 @@
-
 package com.event.ticket.booking.repos;
 
 import com.event.ticket.booking.entities.BookingEntity;
@@ -26,4 +25,7 @@ public interface BookingRepo extends JpaRepository<BookingEntity, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT b FROM BookingEntity b WHERE b.id = :id")
     Optional<BookingEntity> findByIdForUpdate(@Param("id") Long id);
+    
+    boolean existsByEventId(Long eventId);
+    
 }

@@ -1,3 +1,4 @@
+
 package com.event.ticket.booking.configs;
 
 import com.event.ticket.booking.security.CustomUserDetailsService;
@@ -34,7 +35,6 @@ public class SecurityConfig {
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter,
             CustomUserDetailsService userDetailsService) {
-
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.userDetailsService = userDetailsService;
     }
@@ -46,20 +46,43 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
-
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
-
         provider.setPasswordEncoder(passwordEncoder());
-
         return provider;
     }
 
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration) throws Exception {
-
         return configuration.getAuthenticationManager();
+    }
+
+    @Bean
+    public org.springframework.web.cors.CorsConfigurationSource corsConfigurationSource() {
+
+        org.springframework.web.cors.CorsConfiguration configuration =
+                new org.springframework.web.cors.CorsConfiguration();
+
+        configuration.setAllowedOrigins(
+                java.util.List.of("http://localhost:5173")
+        );
+
+        configuration.setAllowedMethods(
+                java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(
+                java.util.List.of("Authorization", "Content-Type")
+        );
+
+        configuration.setAllowCredentials(true);
+
+        org.springframework.web.cors.UrlBasedCorsConfigurationSource source =
+                new org.springframework.web.cors.UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
     }
 
     @Bean
@@ -67,6 +90,7 @@ public class SecurityConfig {
             throws Exception {
 
         http
+            .cors(cors -> {})
             .csrf(csrf -> csrf.disable())
 
             .sessionManagement(session ->
@@ -75,15 +99,24 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-            		.requestMatchers("/api/bookings/**").authenticated()
-            		
+                // Authentication
                 .requestMatchers("/api/auth/**").permitAll()
 
+                // User booking operations
+                .requestMatchers(HttpMethod.POST, "/api/events/*/book").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/bookings/me").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/bookings/*/cancel").authenticated()
+
+                // Public event viewing and searching
                 .requestMatchers(HttpMethod.GET, "/api/events/**").permitAll()
 
-                .requestMatchers(HttpMethod.POST, "/api/events/**").hasRole("ADMIN")
+                // Admin-only event management
+                .requestMatchers(HttpMethod.POST, "/api/events/*/add-seats").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/events").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/events/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/events/**").hasRole("ADMIN")
+
+                .requestMatchers("/api/bookings/**").authenticated()
 
                 .anyRequest().authenticated()
             )

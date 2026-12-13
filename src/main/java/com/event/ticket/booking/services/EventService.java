@@ -1,13 +1,12 @@
-
 package com.event.ticket.booking.services;
 
 import com.event.ticket.booking.dtos.EventRequest;
 import com.event.ticket.booking.entities.EventEntity;
 import com.event.ticket.booking.enums.EventCategory;
+import com.event.ticket.booking.repos.BookingRepo;
 import com.event.ticket.booking.repos.EventRepo;
 
-import jakarta.transaction.Transactional;
-
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -18,9 +17,11 @@ import java.util.List;
 public class EventService {
 
 	private final EventRepo eventRepo;
-
-	public EventService(EventRepo eventRepo) {
-		this.eventRepo = eventRepo;
+	private final BookingRepo bookingRepo;
+	
+	public EventService(EventRepo eventRepo, BookingRepo bookingRepo) {
+	    this.eventRepo = eventRepo;
+	    this.bookingRepo = bookingRepo;
 	}
 
 	// Create Event
@@ -67,9 +68,16 @@ public class EventService {
 	// Delete Event
 	public void deleteEvent(Long id) {
 
-		EventEntity event = eventRepo.findById(id).orElseThrow(() -> new RuntimeException("Event not found"));
+	    EventEntity event = eventRepo.findById(id)
+	            .orElseThrow(() -> new RuntimeException("Event not found"));
 
-		eventRepo.delete(event);
+	    if (bookingRepo.existsByEventId(id)) {
+	        throw new RuntimeException(
+	                "Cannot delete event because bookings exist"
+	        );
+	    }
+
+	    eventRepo.delete(event);
 	}
 
 	// Get All Upcoming Events
@@ -109,9 +117,12 @@ public class EventService {
 	            .orElseThrow(() ->
 	                    new RuntimeException("Event not found"));
 
+	    if (event.getAvailableSeats() > Integer.MAX_VALUE - seats) {
+	        throw new RuntimeException("Total available seats exceed the maximum limit");
+	    }
+
 	    event.setAvailableSeats(event.getAvailableSeats() + seats);
 
 	    return eventRepo.save(event);
 	}
-
 }
