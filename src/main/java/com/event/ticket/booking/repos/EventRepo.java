@@ -2,11 +2,7 @@ package com.event.ticket.booking.repos;
 
 import com.event.ticket.booking.entities.EventEntity;
 import com.event.ticket.booking.enums.EventCategory;
-
-import jakarta.persistence.LockModeType;
-
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -38,8 +34,7 @@ public interface EventRepo extends JpaRepository<com.event.ticket.booking.entiti
 			@Param("endDate") LocalDateTime endDate, @Param("minPrice") BigDecimal minPrice,
 			@Param("maxPrice") BigDecimal maxPrice);
 	
-	@Lock(LockModeType.PESSIMISTIC_WRITE)
-	@Query("SELECT e FROM EventEntity e WHERE e.id = :id")
+	
+	@Query(value = "SELECT * FROM events WHERE id = :id FOR UPDATE", nativeQuery = true)
 	Optional<EventEntity> findByIdForUpdate(@Param("id") Long id);
-
 }
